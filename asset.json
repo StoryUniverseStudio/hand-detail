@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.8.0/asset.schema.json",
+  "schema": 1,
+  "name": "hand-detail",
+  "title": "Hand detail",
+  "description": "A Blender effect that adds nails, knuckle folds, palm lines, tendons and veins to human hands as real shape.",
+  "version": "1.0.0",
+  "type": "effect",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/hand-detail",
+  "tags": ["character", "finger", "hand", "human", "nail", "palm", "skin", "vein"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "interface": {
+    "offers": [
+      {
+        "name": "Hand detail",
+        "kind": "node_group",
+        "file": "Hand detail.blend",
+        "settings": [
+          {
+            "name": "Age",
+            "type": "number",
+            "default": 30.0,
+            "min": 0.0,
+            "max": 100.0,
+            "description": "In years. Folds, tendons and veins grow with it"
+          },
+          {
+            "name": "Folds",
+            "type": "number",
+            "unit": "factor",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 2.0,
+            "description": "Over the joints and across the palm"
+          },
+          {"name": "Tendons", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 2.0},
+          {"name": "Veins", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 2.0},
+          {
+            "name": "Nail length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.001,
+            "min": 0.0,
+            "max": 0.012,
+            "description": "Past the end of the finger"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 1000},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Nail"]
+      }
+    ]
+  }
+}
